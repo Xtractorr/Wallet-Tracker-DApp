@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallet Tracker DApp</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero card">
+        <p class="tag">4th Blockchain Repo</p>
+        <h1>Wallet Tracker DApp</h1>
+        <p class="subtitle">
+          Blockchain wallet tracker simulation: view balances, transaction statistics, and recent activity in a dashboard interface.
+        </p>
+      </section>
+
+      <section class="grid top-grid">
+        <div class="card">
+          <h2>Track Wallet</h2>
+          <form id="wallet-form" class="form">
+            <label>
+              Wallet Address
+              <input id="wallet-address" type="text" placeholder="Example: 0x8f2a...c91d" required />
+            </label>
+            <button type="submit">Fetch Wallet Data</button>
+          </form>
+          <p id="wallet-note" class="note">No wallet loaded yet.</p>
+        </div>
+
+        <div class="card info-card">
+          <h2>Demo Mode</h2>
+          <ul>
+            <li>The data in this project is simulated to demonstrate the DApp interface.</li>
+            <li>The full version can connect to an API or web3 library to read real-time data.</li>
+            <li>Suitable for showcasing on GitHub as a blockchain dashboard project.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="card stat-card">
+          <span>Estimated Balance</span>
+          <strong id="wallet-balance">0.00 ETH</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Total Transactions</span>
+          <strong id="tx-count">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Tokens Received</span>
+          <strong id="receive-count">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Tokens Sent</span>
+          <strong id="send-count">0</strong>
+        </article>
+      </section>
+
+      <section class="grid bottom-grid">
+        <div class="card">
+          <div class="section-header">
+            <h2>Transaction History</h2>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="receive">Received</option>
+              <option value="send">Sent</option>
+              <option value="contract">Contract</option>
+            </select>
+          </div>
+          <ul id="transaction-list" class="transaction-list"></ul>
+          <p id="empty-state" class="empty-state">No transaction data available.</p>
+        </div>
+
+        <div class="card">
+          <h2>Wallet Summary</h2>
+          <div class="summary-box" id="summary-box">
+            <p>Please enter a wallet address to view simulated data.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
